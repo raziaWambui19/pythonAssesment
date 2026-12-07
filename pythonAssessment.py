@@ -22,13 +22,15 @@ def count_specific_word(text, word):
     return text.lower().count(word.lower())
 
 
-def find_most_common_word(text):
+def identify_most_common_word(text):
     """Find the most frequently used word using regular expressions."""
     words = re.findall(r"\b[a-zA-Z0-9']+\b", text.lower())
+
     if not words:
         return "No words found", 0
 
     word_counts = {}
+
     for word in words:
         if word in word_counts:
             word_counts[word] += 1
@@ -36,8 +38,8 @@ def find_most_common_word(text):
             word_counts[word] = 1
 
     most_common = max(word_counts, key=word_counts.get)
-    return most_common, word_counts[most_common]
 
+    return most_common, word_counts[most_common]
 
 def calculate_average_word_length(text):
     """Calculate average word length, excluding punctuation and symbols."""
@@ -103,7 +105,7 @@ def main():
                 print("Please enter a word.")
 
         elif choice == "2":
-            word, count = find_most_common_word(article_text)
+            word, count = identify_most_common_word(article_text)
             print(f"Most common word: '{word}' ({count} occurrence(s))")
 
         elif choice == "3":
@@ -123,7 +125,7 @@ def main():
                 continue
 
             specific_count = count_specific_word(article_text, word)
-            common_word, common_count = find_most_common_word(article_text)
+            common_word, common_count = identify_most_common_word(article_text)
             average_length = calculate_average_word_length(article_text)
 
             print("\nNEWS ARTICLE ANALYSIS RESULTS")
